@@ -1,0 +1,251 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Registered user profile",
+      "type": "object",
+      "properties": {
+        "user_id": { "type": "string" },
+        "full_name": { "type": "string", "maxLength": 100 },
+        "email": { "type": "string", "maxLength": 100 },
+        "phone": { "type": "string", "maxLength": 15 },
+        "profile_image": { "type": "string" },
+        "role": { "type": "string", "enum": ["customer", "admin", "theatre_manager"] },
+        "created_at": { "type": "string" }
+      },
+      "required": ["full_name", "email", "role"]
+    },
+    "City": {
+      "title": "City",
+      "description": "Cinema city location",
+      "type": "object",
+      "properties": {
+        "city_id": { "type": "string" },
+        "city_name": { "type": "string", "maxLength": 100 },
+        "state": { "type": "string", "maxLength": 100 },
+        "country": { "type": "string", "maxLength": 100 }
+      },
+      "required": ["city_name", "state", "country"]
+    },
+    "Theatre": {
+      "title": "Theatre",
+      "description": "Multiplex or cinema theatre",
+      "type": "object",
+      "properties": {
+        "theatre_id": { "type": "string" },
+        "theatre_name": { "type": "string", "maxLength": 150 },
+        "city_id": { "type": "string" },
+        "address": { "type": "string" },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "contact_number": { "type": "string" },
+        "parking": { "type": "boolean" },
+        "food_court": { "type": "boolean" },
+        "created_at": { "type": "string" }
+      },
+      "required": ["theatre_name", "city_id", "address"]
+    },
+    "Screen": {
+      "title": "Screen",
+      "description": "Theatre auditorium or screen",
+      "type": "object",
+      "properties": {
+        "screen_id": { "type": "string" },
+        "theatre_id": { "type": "string" },
+        "screen_name": { "type": "string", "maxLength": 50 },
+        "screen_type": { "type": "string", "enum": ["2D", "3D", "IMAX", "4DX"] },
+        "total_seats": { "type": "number" }
+      },
+      "required": ["theatre_id", "screen_name", "screen_type"]
+    },
+    "SeatCategory": {
+      "title": "Seat Category",
+      "description": "Seating tiers (Silver, Gold, Platinum, Recliner)",
+      "type": "object",
+      "properties": {
+        "category_id": { "type": "string" },
+        "category_name": { "type": "string", "maxLength": 50 },
+        "price_multiplier": { "type": "number" }
+      },
+      "required": ["category_name", "price_multiplier"]
+    },
+    "Show": {
+      "title": "Show",
+      "description": "Movie screening schedule",
+      "type": "object",
+      "properties": {
+        "show_id": { "type": "string" },
+        "tmdb_movie_id": { "type": "number" },
+        "theatre_id": { "type": "string" },
+        "screen_id": { "type": "string" },
+        "show_date": { "type": "string" },
+        "show_time": { "type": "string" },
+        "base_price": { "type": "number" },
+        "language": { "type": "string" },
+        "format": { "type": "string", "enum": ["2D", "3D", "IMAX", "4DX"] }
+      },
+      "required": ["tmdb_movie_id", "theatre_id", "show_date", "show_time", "base_price"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Movie ticket booking record",
+      "type": "object",
+      "properties": {
+        "booking_id": { "type": "string" },
+        "booking_reference": { "type": "string", "maxLength": 30 },
+        "user_id": { "type": "string" },
+        "show_id": { "type": "string" },
+        "movie_title": { "type": "string" },
+        "movie_poster": { "type": "string" },
+        "theatre_name": { "type": "string" },
+        "seats": { "type": "string" },
+        "seats_count": { "type": "number" },
+        "show_date": { "type": "string" },
+        "show_time": { "type": "string" },
+        "total_amount": { "type": "number" },
+        "convenience_fee": { "type": "number" },
+        "tax": { "type": "number" },
+        "booking_status": { "type": "string", "enum": ["Pending", "Confirmed", "Cancelled", "Refunded"] },
+        "booking_time": { "type": "string" }
+      },
+      "required": ["booking_reference", "show_id", "total_amount", "booking_status"]
+    },
+    "Payment": {
+      "title": "Payment",
+      "description": "Payment transaction",
+      "type": "object",
+      "properties": {
+        "payment_id": { "type": "string" },
+        "booking_id": { "type": "string" },
+        "payment_method": { "type": "string", "enum": ["UPI", "Card", "Net Banking", "Wallet"] },
+        "payment_status": { "type": "string", "enum": ["Pending", "Success", "Failed", "Refunded"] },
+        "transaction_id": { "type": "string", "maxLength": 100 },
+        "payment_date": { "type": "string" },
+        "amount": { "type": "number" }
+      },
+      "required": ["booking_id", "payment_method", "payment_status", "amount"]
+    },
+    "Coupon": {
+      "title": "Coupon",
+      "description": "Discount promo code",
+      "type": "object",
+      "properties": {
+        "coupon_id": { "type": "string" },
+        "coupon_code": { "type": "string", "maxLength": 30 },
+        "discount_percent": { "type": "number" },
+        "expiry_date": { "type": "string" },
+        "minimum_amount": { "type": "number" },
+        "is_active": { "type": "boolean" }
+      },
+      "required": ["coupon_code", "discount_percent", "is_active"]
+    },
+    "FoodItem": {
+      "title": "Food Item",
+      "description": "Concession food or beverage",
+      "type": "object",
+      "properties": {
+        "food_id": { "type": "string" },
+        "item_name": { "type": "string", "maxLength": 100 },
+        "price": { "type": "number" },
+        "image_url": { "type": "string" },
+        "available": { "type": "boolean" }
+      },
+      "required": ["item_name", "price"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "User review for a movie",
+      "type": "object",
+      "properties": {
+        "review_id": { "type": "string" },
+        "user_id": { "type": "string" },
+        "user_name": { "type": "string" },
+        "tmdb_movie_id": { "type": "number" },
+        "rating": { "type": "number" },
+        "review": { "type": "string" },
+        "created_at": { "type": "string" }
+      },
+      "required": ["tmdb_movie_id", "rating", "review"]
+    },
+    "Wishlist": {
+      "title": "Wishlist",
+      "description": "Saved favorite movie",
+      "type": "object",
+      "properties": {
+        "wishlist_id": { "type": "string" },
+        "user_id": { "type": "string" },
+        "tmdb_movie_id": { "type": "number" },
+        "created_at": { "type": "string" }
+      },
+      "required": ["user_id", "tmdb_movie_id"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "User push notification",
+      "type": "object",
+      "properties": {
+        "notification_id": { "type": "string" },
+        "user_id": { "type": "string" },
+        "title": { "type": "string", "maxLength": 200 },
+        "message": { "type": "string" },
+        "is_read": { "type": "boolean" },
+        "created_at": { "type": "string" }
+      },
+      "required": ["user_id", "title", "message"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "User profiles"
+    },
+    "/cities/{cityId}": {
+      "schema": { "$ref": "#/entities/City" },
+      "description": "Cities master data"
+    },
+    "/theatres/{theatreId}": {
+      "schema": { "$ref": "#/entities/Theatre" },
+      "description": "Theatres master data"
+    },
+    "/screens/{screenId}": {
+      "schema": { "$ref": "#/entities/Screen" },
+      "description": "Screens master data"
+    },
+    "/seat_categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/SeatCategory" },
+      "description": "Seat categories (Silver, Gold, Platinum, Recliner)"
+    },
+    "/shows/{showId}": {
+      "schema": { "$ref": "#/entities/Show" },
+      "description": "Movie showtimes"
+    },
+    "/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/Booking" },
+      "description": "Ticket booking records"
+    },
+    "/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/Payment" },
+      "description": "Payment records"
+    },
+    "/coupons/{couponId}": {
+      "schema": { "$ref": "#/entities/Coupon" },
+      "description": "Promotional discount codes"
+    },
+    "/food_items/{foodId}": {
+      "schema": { "$ref": "#/entities/FoodItem" },
+      "description": "Snacks and concessions"
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "User movie reviews"
+    },
+    "/wishlist/{wishlistId}": {
+      "schema": { "$ref": "#/entities/Wishlist" },
+      "description": "User saved wishlist"
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/Notification" },
+      "description": "User notifications"
+    }
+  }
+}

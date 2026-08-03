@@ -1,0 +1,6 @@
+{
+  "name": "CineVerse",
+  "description": "Modern Indian movie ticket booking web application with regional cinema selection, interactive seat matrix, and digital M-Tickets.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

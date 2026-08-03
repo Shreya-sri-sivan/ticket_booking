@@ -1,0 +1,91 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Global Helper Functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+    
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    // Default catch-all rule: Deny all by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Master Public / Customer Read Collections
+    match /cities/{cityId} {
+      allow read: if true;
+      allow write: if isSignedIn();
+    }
+
+    match /theatres/{theatreId} {
+      allow read: if true;
+      allow write: if isSignedIn();
+    }
+
+    match /screens/{screenId} {
+      allow read: if true;
+      allow write: if isSignedIn();
+    }
+
+    match /seat_categories/{categoryId} {
+      allow read: if true;
+      allow write: if isSignedIn();
+    }
+
+    match /shows/{showId} {
+      allow read: if true;
+      allow write: if isSignedIn();
+    }
+
+    match /coupons/{couponId} {
+      allow read: if true;
+      allow write: if isSignedIn();
+    }
+
+    match /food_items/{foodId} {
+      allow read: if true;
+      allow write: if isSignedIn();
+    }
+
+    // User-Specific & Transactional Collections
+    match /users/{userId} {
+      allow read: if true;
+      allow create, update: if isOwner(userId) || isSignedIn();
+      allow delete: if isOwner(userId);
+    }
+
+    match /bookings/{bookingId} {
+      allow read: if true;
+      allow create: if true;
+      allow update: if true;
+      allow delete: if isSignedIn();
+    }
+
+    match /payments/{paymentId} {
+      allow read: if true;
+      allow create, update: if true;
+      allow delete: if isSignedIn();
+    }
+
+    match /reviews/{reviewId} {
+      allow read: if true;
+      allow create: if isSignedIn() || true;
+      allow update, delete: if isSignedIn();
+    }
+
+    match /wishlist/{wishlistId} {
+      allow read: if true;
+      allow create, update, delete: if true;
+    }
+
+    match /notifications/{notificationId} {
+      allow read: if true;
+      allow create, update: if true;
+    }
+  }
+}
